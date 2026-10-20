@@ -524,7 +524,7 @@
     </div>
     <div class="form-group">
         <label>Nama Produk</label>
-        <select id="produk" onchange="eksekusiPerubahanProduk()"><option value="" disabled="" selected="">-- pilih produk --</option><option value="Salam Bakso Ayam 500 gr">Salam Bakso Ayam 500 gr</option><option value="Salam Bakso Kerikil 500 gr">Salam Bakso Kerikil 500 gr</option><option value="Salam Bakso Sapi Banded 100 gr">Salam Bakso Sapi Banded 100 gr</option><option value="Salam Bakso Kerikil Banded 100 gr">Salam Bakso Kerikil Banded 100 gr</option><option value="Salam Naget 250 gr">Salam Naget 250 gr</option><option value="Salam Naget 500 gr">Salam Naget 500 gr</option><option value="Salam Naget 1000 gr">Salam Naget 1000 gr</option><option value="Salam Naget Stik 250 gr">Salam Naget Stik 250 gr</option><option value="Salam Naget Stik 500 gr">Salam Naget Stik 500 gr</option><option value="Salam Naget Stik 1000 gr">Salam Naget Stik 1000 gr</option><option value="Salam Naget Hati 500 gr">Salam Naget Hati 500 gr</option><option value="Salam Naget Hati 1000 gr">Salam Naget Hati 1000 gr</option><option value="Kamil French Fries Shoestring 1000">Kamil French Fries Shoestring 1000</option></select>
+        <select id="produk" onchange="eksekusiPerubahanProduk()"><option value="" disabled="" selected="">-- pilih produk --</option><option value="Salam Bakso Ayam 500 gr">Salam Bakso Ayam 500 gr</option><option value="Salam Bakso Kerikil 500 gr">Salam Bakso Kerikil 500 gr</option><option value="Salam Bakso Sapi Banded 100 gr">Salam Bakso Sapi Banded 100 gr</option><option value="Salam Bakso Kerikil Banded 100 gr">Salam Bakso Kerikil Banded 100 gr</option><option value="Salam Naget 250 gr">Salam Naget 250 gr</option><option value="Salam Naget 500 gr">Salam Naget 500 gr</option><option value="Salam Naget 1000 gr">Salam Naget 1000 gr</option><option value="Salam Naget Stik 250 gr">Salam Naget Stik 250 gr</option><option value="Salam Naget Stik 500 gr">Salam Naget Stik 500 gr</option><option value="Salam Naget Stik 1000 gr">Salam Naget Stik 1000 gr</option><option value="Salam Naget Hati 500 gr">Salam Naget Hati 500 gr</option><option value="Salam Naget Hati 1000 gr">Salam Naget Hati 1000 gr</option><option value="Salam Crispy Naget 225 gr">Salam Crispy Naget 225 gr</option><option value="Salam Crispy Naget 450 gr">Salam Crispy Naget 450 gr</option><option value="Kamil French Fries Shoestring 1000 gr">Kamil French Fries Shoestring 1000 gr</option></select>
     </div>
     <div class="form-group">
         <label>Tanggal</label>
@@ -1057,13 +1057,13 @@
 
         } else if ((mesin === "MHW-3" || mesin === "MHW-4") && (produk.includes("Naget") || produk.includes("Kamil"))) {
             let pengaliNaget = 12;
-            if (produk.includes("250 gr")) {
+            if (produk.includes("Kamil")) {
+                pengaliNaget = 10;
+            } else if (produk.includes("250 gr") || produk.includes("225 gr")) {
                 pengaliNaget = 20;
-            } else if (produk.includes("500 gr")) {
+            } else if (produk.includes("500 gr") || produk.includes("450 gr")) {
                 pengaliNaget = 10;
             } else if (produk.includes("1000 gr")) {
-                pengaliNaget = 5;
-            } else if (produk.includes("Kamil")) {
                 pengaliNaget = 5;
             }
 
