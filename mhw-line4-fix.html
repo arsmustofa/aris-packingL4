@@ -310,6 +310,124 @@
             white-space: nowrap;
         }
 
+        /* --- KUSTOM TAMPILAN MODAL LOGIN DESAIN BARU INTERAKTIF --- */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 32, 16, 0.85), rgba(30, 70, 32, 0.9)), radial-gradient(circle at center, rgba(37, 211, 102, 0.15), transparent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 999999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .login-box {
+            background: #ffffff;
+            padding: 35px 28px;
+            border-radius: 16px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(37, 211, 102, 0.1);
+            border-top: 5px solid #25d366;
+            animation: fadeInModal 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.4s ease, opacity 0.4s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .form-group-login {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .form-group-login label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group-login input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            background-color: #f8fafc;
+        }
+        .form-group-login input:focus {
+            border-color: #25d366;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+            transform: translateY(-1px);
+        }
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #1e4620, #25d366);
+            color: white;
+            border: none;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(30, 70, 32, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s;
+            letter-spacing: 0.5px;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        .login-error {
+            display: none;
+            background-color: #fff5f5;
+            color: #e53e3e;
+            font-size: 13px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            text-align: center;
+            border: 1px solid #feb2b2;
+            font-weight: 600;
+            animation: fadeInModal 0.2s ease-in-out;
+        }
+
+        /* ANIMASI INTERAKTIF LOGIN PAGE */
+        @keyframes loginShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .shake-animation {
+            animation: loginShake 0.4s ease-in-out !important;
+            border-top-color: #e53e3e !important;
+        }
+        .login-success {
+            transform: scale(1.03);
+            border-top-color: #25d366 !important;
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.5) !important;
+        }
+        .slide-out-login {
+            opacity: 0 !important;
+            transform: translateY(40px) scale(0.95) !important;
+            pointer-events: none;
+        }
+
         /* --- STYLE KUSTOM UNTUK NOTIFIKASI MODAL (BACKGROUND HITAM TRANSPARAN) --- */
         .custom-modal-overlay {
             display: none;
@@ -366,6 +484,26 @@
 </head>
 <body>
 
+<div id="loginOverlay" class="login-overlay">
+    <div class="login-box" id="loginBox">
+        <div class="header-perusahaan" style="margin-bottom: 20px;">
+            <h2 style="font-size: 20px;">Akses Laporan MHW</h2>
+            <hr class="garis-judul">
+            <p class="sub-judul">Packing Line-4</p>
+        </div>
+        <div id="loginError" class="login-error">Username atau Password salah!</div>
+        <div class="form-group-login">
+            <label for="usernameInput">Username</label>
+            <input type="text" id="usernameInput" placeholder="Masukkan Username" onkeypress="handleLoginKey(event)">
+        </div>
+        <div class="form-group-login">
+            <label for="passwordInput">Password</label>
+            <input type="password" id="passwordInput" placeholder="Masukkan Password" onkeypress="handleLoginKey(event)">
+        </div>
+        <button type="button" class="btn-login" id="btnLoginBtn" onclick="prosesLogin()">MASUK</button>
+    </div>
+</div>
+
 <div class="container">
     <div class="header-perusahaan">
         <h2>Input Laporan MHW</h2>
@@ -386,7 +524,7 @@
     </div>
     <div class="form-group">
         <label>Nama Produk</label>
-        <select id="produk" onchange="eksekusiPerubahanProduk()"><option value="" disabled="" selected="">-- pilih produk --</option><option value="Salam Bakso Ayam 500 gr">Salam Bakso Ayam 500 gr</option><option value="Salam Bakso Kerikil 500 gr">Salam Bakso Kerikil 500 gr</option><option value="Salam Bakso Sapi Banded 100 gr">Salam Bakso Sapi Banded 100 gr</option><option value="Salam Bakso Kerikil Banded 100 gr">Salam Bakso Kerikil Banded 100 gr</option><option value="Salam Naget 250 gr">Salam Naget 250 gr</option><option value="Salam Naget 500 gr">Salam Naget 500 gr</option><option value="Salam Naget 1000 gr">Salam Naget 1000 gr</option><option value="Salam Naget Stik 250 gr">Salam Naget Stik 250 gr</option><option value="Salam Naget Stik 500 gr">Salam Naget Stik 500 gr</option><option value="Salam Naget Stik 1000 gr">Salam Naget Stik 1000 gr</option><option value="Salam Naget Hati 500 gr">Salam Naget Hati 500 gr</option><option value="Salam Naget Hati 1000 gr">Salam Naget Hati 1000 gr</option><option value="Kamil French Fries Shoestring 1000">Kamil French Fries Shoestring 1000</option></select>
+        <select id="produk" onchange="eksekusiPerubahanProduk()"><option value="" disabled="" selected="">-- pilih produk --</option><option value="Salam Bakso Ayam 500 gr">Salam Bakso Ayam 500 gr</option><option value="Salam Bakso Kerikil 500 gr">Salam Bakso Kerikil 500 gr</option><option value="Salam Bakso Sapi Banded 100 gr">Salam Bakso Sapi Banded 100 gr</option><option value="Salam Bakso Kerikil Banded 100 gr">Salam Bakso Kerikil Banded 100 gr</option><option value="Salam Naget 250 gr">Salam Naget 250 gr</option><option value="Salam Naget 500 gr">Salam Naget 500 gr</option><option value="Salam Naget 1000 gr">Salam Naget 1000 gr</option><option value="Salam Naget Stik 250 gr">Salam Naget Stik 250 gr</option><option value="Salam Naget Stik 500 gr">Salam Naget Stik 500 gr</option><option value="Salam Naget Stik 1000 gr">Salam Naget Stik 1000 gr</option><option value="Salam Naget Hati 500 gr">Salam Naget Hati 500 gr</option><option value="Salam Naget Hati 1000 gr">Salam Naget Hati 1000 gr</option><option value="Salam Crispy Naget 225 gr">Salam Crispy Naget 225 gr</option><option value="Salam Crispy Naget 450 gr">Salam Crispy Naget 450 gr</option><option value="Kamil French Fries Shoestring 1000 gr">Kamil French Fries Shoestring 1000 gr</option></select>
     </div>
     <div class="form-group">
         <label>Tanggal</label>
@@ -682,6 +820,50 @@
         updateOtomatisTanggalBatch();
     };
 
+    /* --- LOGIKA LOGIN AKSES & EFEK INTERAKTIF BARU --- */
+    function prosesLogin() {
+        const user = document.getElementById('usernameInput').value.trim();
+        const pass = document.getElementById('passwordInput').value.trim();
+        const errBox = document.getElementById('loginError');
+        const loginBox = document.getElementById('loginBox');
+        const overlay = document.getElementById('loginOverlay');
+        const btnLogin = document.getElementById('btnLoginBtn');
+
+        if (user === "mhwline4" && pass === "putricantik") {
+            errBox.style.display = 'none';
+            loginBox.classList.remove('shake-animation');
+            loginBox.classList.add('login-success');
+            btnLogin.innerText = "MENYAMBUNGKAN...";
+            btnLogin.style.background = "#25d366";
+
+            setTimeout(() => {
+                loginBox.classList.add('slide-out-login');
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 400);
+            }, 500);
+
+        } else {
+            errBox.innerText = "Username atau Password salah!";
+            errBox.style.display = 'block';
+
+            // Animasi getar interaktif saat login salah
+            loginBox.classList.remove('shake-animation');
+            void loginBox.offsetWidth; // Trigger reflow untuk reset animasi
+            loginBox.classList.add('shake-animation');
+
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordInput').focus();
+        }
+    }
+
+    function handleLoginKey(e) {
+        if (e.key === 'Enter') {
+            prosesLogin();
+        }
+    }
+
     function showCustomModal(text, callback, type = 'single') {
         document.getElementById('customModalText').innerHTML = text;
         
@@ -789,7 +971,6 @@
                 opt.value = item.value;
                 opt.text = item.text;
                 opt.disabled = item.disabled;
-                // Kunci pilihan produk ke placeholder default agar user memilih sendiri
                 if (item.value === "") {
                     opt.selected = true;
                 } else {
@@ -876,13 +1057,13 @@
 
         } else if ((mesin === "MHW-3" || mesin === "MHW-4") && (produk.includes("Naget") || produk.includes("Kamil"))) {
             let pengaliNaget = 12;
-            if (produk.includes("250 gr")) {
+            if (produk.includes("Kamil")) {
+                pengaliNaget = 10;
+            } else if (produk.includes("250 gr") || produk.includes("225 gr")) {
                 pengaliNaget = 20;
-            } else if (produk.includes("500 gr")) {
+            } else if (produk.includes("500 gr") || produk.includes("450 gr")) {
                 pengaliNaget = 10;
             } else if (produk.includes("1000 gr")) {
-                pengaliNaget = 5;
-            } else if (produk.includes("Kamil")) {
                 pengaliNaget = 5;
             }
 
@@ -1128,7 +1309,6 @@
 
     /* --- REVISI ALUR GENERATE WA: VALIDASI BERURUTAN & TIDAK TUMPANG TINDIH --- */
     function generateWA(isContinuation) {
-        // Jika dipicu tombol utama (bukan kelanjutan klik oke), reset status konfirmasi opsional kendala saja
         if (isContinuation !== true) {
             kendalaWarningConfirmed = false;
         }
@@ -1184,12 +1364,11 @@
         if (kendalaListCheck.length === 0 && !kendalaWarningConfirmed) {
             showCustomModal("kamu yakin seharian kerja mesinmu tanpa kendala ?", function() {
                 kendalaWarningConfirmed = true;
-                generateWA(true); // Generate laporan jalan apabila konfirmasi kendala ini telah disetujui (klik tidak ada)
+                generateWA(true);
             }, 'dual');
             return;
         }
 
-        // JIKA SEMUA VALIDASI AMAN DAN NOTIFIKASI DIATAS SUDAH SANGGUP DI-OKE-KAN, BARU GENERATE HASIL KELUAR
         kendalaWarningConfirmed = false;
 
         const rawDate = document.getElementById('tanggal_pilih').value;
@@ -1333,7 +1512,6 @@
         previewBox.innerText = textWA;
         previewBox.classList.add('generated');
         
-        // MENAMPILKAN CONTAINER TOMBOL BERSEBELAHAN
         document.getElementById('actionButtonsContainer').style.display = 'flex';
         document.getElementById('btnCopy').style.display = 'inline-block';
         document.getElementById('btnGambar').style.display = 'inline-block';
